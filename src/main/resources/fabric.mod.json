@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "A cross-loader server-side utility & management mod",
+  "authors": [
+    "Bittorn"
+  ],
+  "contact": {
+    "homepage": "https://windtempos.com",
+    "sources": "https://github.com/Bittorn/Supervisor"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/${id}/icon.png",
+  "environment": "*",
+  "mixins": [
+    "supervisor.mixins.json"
+  ],
+  "accessWidener": "supervisor.ct",
+  "depends": {
+    "fabricloader": ">=0.17",
+    "minecraft": "${minecraft}",
+    "fabric-language-kotlin": ">=1.14.4"
+  }
+}

@@ -1,0 +1,25 @@
+license = "CC0-1.0"
+
+# Kotlin mods are loaded by KotlinLangForge (https://modrinth.com/mod/kotlin-lang-forge)
+modLoader = "klf"
+loaderVersion = "[1,)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+authors = "Bittorn"
+description = "A cross-loader server-side utility & management mod"
+
+logoFile = "assets/${id}/icon.png"
+#displayURL = "..."
+#issueTrackerUrl = "..."
+
+[[mixins]]
+config = "supervisor.mixins.json"
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"

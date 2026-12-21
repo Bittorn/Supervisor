@@ -1,12 +1,15 @@
 
 # Supervisor
 
-A server-side utility & management mod designed for Shaymin Cobblemon.
+A cross-loader server-side utility & management mod designed for Fabric/Neoforge 1.21.1
+
+Originally designed for the [Shaymin Cobblemon modded Minecraft server](https://windtempos.com/shaymin), this mod is evolving to be a general-purpose management and permissions mod
+with extensive customisation options.
 
 # Mapping Names
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
+The MDK is configured to use official mapping names from Mojang for methods and fields 
+in the Minecraft codebase. These names are covered by a specific licence. For the latest licence text,
+refer to the mapping file itself, or the reference copy here:
 https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
 
 # Credits
@@ -14,4 +17,4 @@ Massively inspired by (if not directly backporting) [Censorship](https://github.
 
 /playtime formatting taken from [Playtime Command](https://github.com/SpoonySimone/PlaytimeCommand), licensed under GPL 3.0
 
-Mod made with [NeoForged](https://neoforged.net/)
+Mod made with [Stonecutter](https://stonecutter.kikugie.dev/)
