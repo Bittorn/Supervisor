@@ -27,3 +27,4 @@ replay_pid*
 /build
 /run
 .DS_Store
+/temp
