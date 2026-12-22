@@ -45,3 +45,4 @@ replay_*.log
 
 # other
 /temp
+/.kotlin/

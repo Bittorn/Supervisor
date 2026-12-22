@@ -1,17 +1,52 @@
 package com.windtempos
 
+import com.windtempos.config.ConfigHandler
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
 object SupervisorCommon {
+
     // This logger is used to write text to the console and the log file.
     // It is considered best practice to use your mod id as the logger's name.
     // That way, it's clear which mod wrote info, warnings, and errors.
-    val LOGGER: Logger = LoggerFactory.getLogger("supervisor")
-    @Suppress("unused") const val VERSION: String = /*$ mod_version*/ "0.1.0"
-    @Suppress("unused") const val MINECRAFT: String = /*$ minecraft*/ "1.21.1"
+    const val MODID: String = "supervisor"
+    val LOGGER: Logger = LoggerFactory.getLogger(MODID)
+
+    @Suppress("unused") const val VERSION: String = /*$ mod_version*/"21.1.1-alpha.1";
+    @Suppress("unused") const val MINECRAFT: String = /*$ minecraft*/"1.21.1";
 
     fun init() {
-        LOGGER.info("Hello Supervisor!")
+        LOGGER.info("Initialising...")
+
+        if (ConfigHandler.config.enableWebhook) {
+            LOGGER.info("Enabling Discord webhook...")
+            if (ConfigHandler.config.webhookUrl.isBlank()) {
+                LOGGER.warn("Discord webhook is enabled, but the URL is empty!")
+            } else {
+                LOGGER.info("Discord webhook is enabled")
+            }
+        }
+
+        if (ConfigHandler.config.enableCensor) {
+            LOGGER.info("Enabling Censor...")
+            if (
+                ConfigHandler.config.logActions.isEmpty()
+                && ConfigHandler.config.blockActions.isEmpty()
+                && ConfigHandler.config.kickActions.isEmpty()
+                && ConfigHandler.config.banActions.isEmpty()
+                ) {
+                LOGGER.warn("Censor is enabled, but no rules are specified!")
+            } else {
+                LOGGER.info("Censor is enabled")
+            }
+        }
+
+//        if (SupervisorConfig.enableApi) {
+//            LOGGER.info("Starting web server...")
+//            APIManager.startServer()
+//            LOGGER.info("Web server started, API online")
+//        }
+
+        LOGGER.info("Initialised successfully")
     }
 }

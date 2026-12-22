@@ -5,6 +5,7 @@ plugins {
     id("com.google.devtools.ksp")
     alias(ft.plugins.default)
     alias(ft.plugins.fabric)
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 // DO NOT set group = ...!
@@ -74,6 +75,9 @@ dependencies {
     fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0", "fabric-registry-sync-v0")
     // Bundles the Kotlin runtime and standard library
     modImplementation("net.fabricmc:fabric-language-kotlin:${sc.properties["deps.fabric_kotlin"]}")
+
+    // Needed for config
+    implementation("com.akuleshov7:ktoml-core:0.8.0")
 }
 
 java {

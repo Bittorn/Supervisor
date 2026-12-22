@@ -7,7 +7,7 @@ plugins {
     alias(ft.plugins.neoforge) apply false
 }
 
-stonecutter active "1.21.1-fabric"
+stonecutter active "1.21.1-neoforge"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

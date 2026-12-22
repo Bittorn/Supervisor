@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.windtempos.mixin",
   "compatibilityLevel": "${java}",
-  "mixins": [],
+  "mixins": [
+    "ServerGamePacketListenerImplMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

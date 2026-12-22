@@ -5,6 +5,7 @@ plugins {
     kotlin("jvm")
     alias(ft.plugins.default)
     alias(ft.plugins.neoforge)
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 // DO NOT set group = ...!
@@ -23,6 +24,9 @@ val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releas
 
 dependencies {
     implementation("dev.nyon:KotlinLangForge:${sc.properties["deps.kotlin_forge"]}")
+
+    // Needed for config
+    implementation("com.akuleshov7:ktoml-core:0.8.0")
 }
 
 neoForge {
@@ -35,13 +39,24 @@ neoForge {
     }
 
     runs {
+
         register("client") {
             gameDirectory = rootProject.file("run") // Shares the run directory between versions
+
+//            dependencies {
+//                runtimeOnly("com.akuleshov7:ktoml-core:0.8.0")
+//            }
+
             client()
         }
 
         register("server") {
             gameDirectory = rootProject.file("run")
+
+//            dependencies {
+//                runtimeOnly("com.akuleshov7:ktoml-core:0.8.0")
+//            }
+
             server()
         }
     }
