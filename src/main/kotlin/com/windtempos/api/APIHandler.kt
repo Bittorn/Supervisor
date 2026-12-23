@@ -2,6 +2,7 @@ package com.windtempos.api
 
 import com.sun.net.httpserver.HttpServer
 import com.windtempos.SupervisorCommon
+import com.windtempos.api.handlers.PlayerInfoHandler
 import com.windtempos.config.ConfigHandler
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -15,7 +16,7 @@ object APIHandler {
         try {
             server = HttpServer.create(InetSocketAddress(port), 0)
 
-//            server!!.createContext("/api/player", PlayerInfoHandler())
+            server?.createContext("/api/player", PlayerInfoHandler())
 
             server?.setExecutor(null)
             server?.start()
@@ -27,6 +28,8 @@ object APIHandler {
     }
 
     fun stopServer() {
+        if (server == null) return
+
         SupervisorCommon.LOGGER.info("Stopping web server...")
         server!!.stop(5)
         SupervisorCommon.LOGGER.info("Web server has stopped")

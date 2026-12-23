@@ -1,7 +1,7 @@
 package com.windtempos
 
 //? if fabric {
-import dev.kikugie.fletching_table.fabric.Entrypoint
+/*import dev.kikugie.fletching_table.fabric.Entrypoint
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
@@ -24,4 +24,4 @@ object SupervisorFabric : ModInitializer {
         }
     }
 }
-//?}
+*///?}

@@ -1,10 +1,10 @@
 package com.windtempos.config
 
 /*? if fabric {*/
-import net.fabricmc.loader.api.FabricLoader;
-/*?} else {*/
-/*import net.neoforged.fml.loading.FMLPaths;
-*//*?}*/
+/*import net.fabricmc.loader.api.FabricLoader;
+*//*?} else {*/
+import net.neoforged.fml.loading.FMLPaths;
+/*?}*/
 
 import com.windtempos.SupervisorCommon
 import kotlinx.serialization.json.Json
@@ -24,10 +24,10 @@ object ConfigHandler {
     }
 
     /*? if fabric {*/
-    val configDir: Path = FabricLoader.getInstance().configDir
-    /*?} else {*/
-    /*val configDir: Path = FMLPaths.CONFIGDIR.get()
-    *//*?}*/
+    /*val configDir: Path = FabricLoader.getInstance().configDir
+    *//*?} else {*/
+    val configDir: Path = FMLPaths.CONFIGDIR.get()
+    /*?}*/
 
     init {
         SupervisorCommon.LOGGER.info("Initialising mod config...")
