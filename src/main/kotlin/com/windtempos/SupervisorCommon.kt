@@ -1,6 +1,9 @@
 package com.windtempos
 
+import com.mojang.authlib.GameProfile
+import com.windtempos.api.APIHandler
 import com.windtempos.config.ConfigHandler
+import net.minecraft.server.MinecraftServer
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -11,6 +14,7 @@ object SupervisorCommon {
     // That way, it's clear which mod wrote info, warnings, and errors.
     const val MODID: String = "supervisor"
     val LOGGER: Logger = LoggerFactory.getLogger(MODID)
+    lateinit var SERVER: MinecraftServer
 
     @Suppress("unused") const val VERSION: String = /*$ mod_version*/"21.1.1-alpha.1";
     @Suppress("unused") const val MINECRAFT: String = /*$ minecraft*/"1.21.1";
@@ -19,7 +23,6 @@ object SupervisorCommon {
         LOGGER.info("Initialising...")
 
         if (ConfigHandler.config.enableWebhook) {
-            LOGGER.info("Enabling Discord webhook...")
             if (ConfigHandler.config.webhookUrl.isBlank()) {
                 LOGGER.warn("Discord webhook is enabled, but the URL is empty!")
             } else {
@@ -28,7 +31,6 @@ object SupervisorCommon {
         }
 
         if (ConfigHandler.config.enableCensor) {
-            LOGGER.info("Enabling Censor...")
             if (
                 ConfigHandler.config.logActions.isEmpty()
                 && ConfigHandler.config.blockActions.isEmpty()
@@ -41,12 +43,18 @@ object SupervisorCommon {
             }
         }
 
-//        if (SupervisorConfig.enableApi) {
-//            LOGGER.info("Starting web server...")
-//            APIManager.startServer()
-//            LOGGER.info("Web server started, API online")
-//        }
+        if (ConfigHandler.config.enableApi) {
+            APIHandler.startServer()
+        }
 
         LOGGER.info("Initialised successfully")
+    }
+
+    fun onServerStartup(server: MinecraftServer) {
+        SERVER = server
+    }
+
+    fun onServerShutdown() {
+        APIHandler.stopServer()
     }
 }

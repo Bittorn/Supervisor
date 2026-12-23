@@ -5,9 +5,10 @@ plugins {
     alias(ft.plugins.default) apply false
     alias(ft.plugins.fabric) apply false
     alias(ft.plugins.neoforge) apply false
+    kotlin("plugin.serialization") version "2.5.0" apply false
 }
 
-stonecutter active "1.21.1-neoforge"
+stonecutter active "1.21.1-fabric"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

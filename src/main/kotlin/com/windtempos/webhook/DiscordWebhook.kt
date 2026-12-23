@@ -85,7 +85,7 @@ object DiscordWebhook {
                 .POST(HttpRequest.BodyPublishers.ofString(content))
                 .build()
             // Send asynchronously
-            val future = client.sendAsync<String?>(request, HttpResponse.BodyHandlers.ofString())
+            val future = client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
             future.thenAccept(Consumer { }) // why do this?
         }
     }

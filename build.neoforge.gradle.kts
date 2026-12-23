@@ -26,7 +26,7 @@ dependencies {
     implementation("dev.nyon:KotlinLangForge:${sc.properties["deps.kotlin_forge"]}")
 
     // Needed for config
-    implementation("com.akuleshov7:ktoml-core:0.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 }
 
 neoForge {
@@ -54,7 +54,7 @@ neoForge {
             gameDirectory = rootProject.file("run")
 
 //            dependencies {
-//                runtimeOnly("com.akuleshov7:ktoml-core:0.8.0")
+//                runtimeClasspath("com.akuleshov7:ktoml-core:0.8.0")
 //            }
 
             server()

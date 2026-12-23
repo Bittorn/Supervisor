@@ -32,11 +32,11 @@ object CensorHandler {
 
     @JvmStatic
     fun processMessage(packet: ServerboundChatPacket, ci: CallbackInfo, player: ServerPlayer) {
-        if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.debug("Received chat message: {}", packet.message())
+        if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.info("Received chat message: {}", packet.message())
 
         // Check if Censor is enabled
         if (!ConfigHandler.config.enableCensor) {
-            if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.debug("Censor is disabled, returning")
+            if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.info("Censor is disabled, returning")
             return
         }
 
@@ -44,7 +44,7 @@ object CensorHandler {
         if (player.server.getProfilePermissions(player.gameProfile) >= ConfigHandler.config.filterBypassPermissionLevel
             && ConfigHandler.config.filterBypassPermissionLevel != 0
         ) {
-            if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.debug("Player has bypass permission, returning")
+            if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.info("Player has bypass permission, returning")
             return
         }
 
@@ -52,7 +52,7 @@ object CensorHandler {
 
         if (isSingleplayerOrHost(player)) return
 
-        if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.debug("Finished processing message, acting")
+        if (ConfigHandler.config.debug) SupervisorCommon.LOGGER.info("Finished processing message, acting")
 
         processAction(
             player,

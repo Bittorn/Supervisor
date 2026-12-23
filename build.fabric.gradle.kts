@@ -77,7 +77,7 @@ dependencies {
     modImplementation("net.fabricmc:fabric-language-kotlin:${sc.properties["deps.fabric_kotlin"]}")
 
     // Needed for config
-    implementation("com.akuleshov7:ktoml-core:0.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 }
 
 java {

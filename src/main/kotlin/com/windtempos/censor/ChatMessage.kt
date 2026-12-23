@@ -9,8 +9,8 @@ data class ChatMessage(
     var message: CharSequence
 ) {
 
-    lateinit var censorAction: CensorHandler.CensorAction
-    lateinit var matches: MutableMap<String, CensorHandler.CensorAction>
+    var censorAction: CensorHandler.CensorAction = CensorHandler.CensorAction.NONE
+    var matches: MutableMap<String, CensorHandler.CensorAction> = mutableMapOf()
 
     init {
         ConfigHandler.config.banActions.forEach { matchRule(it, CensorHandler.CensorAction.BAN) }
